@@ -1,6 +1,13 @@
 import axios from 'axios';
 
-const api = axios.create({ baseURL: '/api', withCredentials: true });
+const defaultApiUrl = import.meta.env.PROD
+  ? 'https://sci-backend-1-sd3l.onrender.com/api'
+  : '/api';
+const apiBaseUrl = (import.meta.env.VITE_API_URL || defaultApiUrl).replace(/\/+$/, '');
+export const apiOrigin = apiBaseUrl.replace(/\/api$/, '');
+export const assetUrl = (url) => (url?.startsWith('/uploads/') && apiOrigin ? `${apiOrigin}${url}` : url);
+
+const api = axios.create({ baseURL: apiBaseUrl, withCredentials: true });
 
 // Surface the server's message instead of axios' generic one
 api.interceptors.response.use(

@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import StatusBadge, { PriorityBadge } from './StatusBadge';
-import { CATEGORY_META, timeAgo } from '../services/api';
+import { assetUrl, CATEGORY_META, timeAgo } from '../services/api';
 
 export default function ComplaintCard({ c }) {
   const meta = CATEGORY_META[c.category] || CATEGORY_META.Other;
@@ -11,7 +11,7 @@ export default function ComplaintCard({ c }) {
         <code className="cid">{c.complaintId}</code>
         <StatusBadge status={c.status} />
       </div>
-      {c.image && <img src={c.image} alt="" className="cc-img" loading="lazy" />}
+      {c.image && <img src={assetUrl(c.image)} alt="" className="cc-img" loading="lazy" />}
       <h3>{c.title}</h3>
       <p className="muted">{c.description.length > 110 ? `${c.description.slice(0, 110)}…` : c.description}</p>
       <div className="cc-foot">

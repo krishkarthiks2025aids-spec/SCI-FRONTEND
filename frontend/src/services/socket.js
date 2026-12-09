@@ -1,4 +1,4 @@
 import { io } from 'socket.io-client';
+import { apiOrigin } from './api';
 
-// Same origin (proxied by Vite); the httpOnly auth cookie is sent with the handshake.
-export const socket = io('/', { withCredentials: true, autoConnect: false });
+export const socket = io(apiOrigin || '/', { withCredentials: true, autoConnect: false });

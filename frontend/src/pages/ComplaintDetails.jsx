@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { complaintService, departmentService, userService } from '../services/complaintService';
-import { CATEGORY_META, PRIORITIES, STATUSES, fmtDate, timeAgo } from '../services/api';
+import { assetUrl, CATEGORY_META, PRIORITIES, STATUSES, fmtDate, timeAgo } from '../services/api';
 import StatusBadge, { PriorityBadge, PRIORITY_META, STATUS_META, StatusStamp, StatusStepper } from '../components/StatusBadge';
 import { toast } from '../components/Notification';
 import useSocket from '../hooks/useSocket';
@@ -145,6 +145,7 @@ export default function ComplaintDetails() {
   const staff = user.role !== 'citizen';
   const owner = c.user?._id === user._id;
   const meta = CATEGORY_META[c.category] || CATEGORY_META.Other;
+  const imageUrl = assetUrl(c.image);
 
   const send = async (e) => {
     e.preventDefault();
@@ -197,7 +198,7 @@ export default function ComplaintDetails() {
               <dt>🗓️ Raised</dt><dd>{fmtDate(c.createdAt)}</dd>
               {staff && c.user && <><dt>👤 Citizen</dt><dd>{c.user.name} ({c.user.email}{c.user.phone ? `, ${c.user.phone}` : ''})</dd></>}
             </dl>
-            {c.image && <img src={c.image} alt="Proof attached by the citizen" className="proof" onClick={() => setZoom(true)} />}
+            {c.image && <img src={imageUrl} alt="Proof attached by the citizen" className="proof" onClick={() => setZoom(true)} />}
           </section>
 
           <section className="panel">
@@ -245,7 +246,7 @@ export default function ComplaintDetails() {
         </div>
       </div>
 
-      {zoom && <div className="lightbox" onClick={() => setZoom(false)}><img src={c.image} alt="Proof, enlarged" /></div>}
+      {zoom && <div className="lightbox" onClick={() => setZoom(false)}><img src={imageUrl} alt="Proof, enlarged" /></div>}
     </div>
   );
 }
